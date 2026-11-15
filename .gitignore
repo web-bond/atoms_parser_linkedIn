@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+staticfiles/
+exports/*
+!exports/.gitkeep
+!exports/linkedin_jobs_20261115_184014.xlsx
+*.log
+.DS_Store
+.idea/
+.vscode/
+logs/
+docs/PLAN.md
+docs/TZ.md

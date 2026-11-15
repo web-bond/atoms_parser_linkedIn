@@ -1,0 +1,102 @@
+[
+  {
+    "code": "US",
+    "name": "United States",
+    "geo_id": "103644278"
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "geo_id": "101174742"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "geo_id": "101165590"
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "geo_id": "101282230"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "geo_id": "105015875"
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "geo_id": "102890719"
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "geo_id": "105646813"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "geo_id": "103350119"
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "geo_id": "105072130"
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "geo_id": "102264497"
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "geo_id": "104738515"
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "geo_id": "105117694"
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "geo_id": "106693272"
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "geo_id": "100364837"
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "geo_id": "102713980"
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "geo_id": "101452733"
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "geo_id": "102454443"
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "geo_id": "104305776"
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "geo_id": "101620260"
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "geo_id": "106057199"
+  }
+]

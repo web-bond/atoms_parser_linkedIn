@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Alabama",
+    "geo_id": "102240587"
+  },
+  {
+    "name": "Alaska",
+    "geo_id": "100290991"
+  },
+  {
+    "name": "Arizona",
+    "geo_id": "106032500"
+  },
+  {
+    "name": "Arkansas",
+    "geo_id": "102790221"
+  },
+  {
+    "name": "California",
+    "geo_id": "102095887"
+  },
+  {
+    "name": "Colorado",
+    "geo_id": "105763813"
+  },
+  {
+    "name": "Connecticut",
+    "geo_id": "106914527"
+  },
+  {
+    "name": "Delaware",
+    "geo_id": "105375497"
+  },
+  {
+    "name": "District of Columbia",
+    "geo_id": "101116121"
+  },
+  {
+    "name": "Florida",
+    "geo_id": "101318387"
+  },
+  {
+    "name": "Georgia",
+    "geo_id": "103950076"
+  },
+  {
+    "name": "Hawaii",
+    "geo_id": "105051999"
+  },
+  {
+    "name": "Idaho",
+    "geo_id": "102560739"
+  },
+  {
+    "name": "Illinois",
+    "geo_id": "101949407"
+  },
+  {
+    "name": "Indiana",
+    "geo_id": "103336534"
+  },
+  {
+    "name": "Iowa",
+    "geo_id": "103078544"
+  },
+  {
+    "name": "Kansas",
+    "geo_id": "104403803"
+  },
+  {
+    "name": "Kentucky",
+    "geo_id": "106470801"
+  },
+  {
+    "name": "Louisiana",
+    "geo_id": "101822552"
+  },
+  {
+    "name": "Maine",
+    "geo_id": "101102875"
+  },
+  {
+    "name": "Maryland",
+    "geo_id": "100809221"
+  },
+  {
+    "name": "Massachusetts",
+    "geo_id": "101098412"
+  },
+  {
+    "name": "Michigan",
+    "geo_id": "103051080"
+  },
+  {
+    "name": "Minnesota",
+    "geo_id": "103411167"
+  },
+  {
+    "name": "Mississippi",
+    "geo_id": "106899551"
+  },
+  {
+    "name": "Missouri",
+    "geo_id": "101486475"
+  },
+  {
+    "name": "Montana",
+    "geo_id": "101758306"
+  },
+  {
+    "name": "Nebraska",
+    "geo_id": "101197782"
+  },
+  {
+    "name": "Nevada",
+    "geo_id": "101690912"
+  },
+  {
+    "name": "New Hampshire",
+    "geo_id": "103532695"
+  },
+  {
+    "name": "New Jersey",
+    "geo_id": "101651951"
+  },
+  {
+    "name": "New Mexico",
+    "geo_id": "105048220"
+  },
+  {
+    "name": "New York",
+    "geo_id": "105080838"
+  },
+  {
+    "name": "North Carolina",
+    "geo_id": "103255397"
+  },
+  {
+    "name": "North Dakota",
+    "geo_id": "104611396"
+  },
+  {
+    "name": "Ohio",
+    "geo_id": "106981407"
+  },
+  {
+    "name": "Oklahoma",
+    "geo_id": "101343299"
+  },
+  {
+    "name": "Oregon",
+    "geo_id": "101685541"
+  },
+  {
+    "name": "Pennsylvania",
+    "geo_id": "102986501"
+  },
+  {
+    "name": "Rhode Island",
+    "geo_id": "104877241"
+  },
+  {
+    "name": "South Carolina",
+    "geo_id": "102687171"
+  },
+  {
+    "name": "South Dakota",
+    "geo_id": "100115110"
+  },
+  {
+    "name": "Tennessee",
+    "geo_id": "104629187"
+  },
+  {
+    "name": "Texas",
+    "geo_id": "102748797"
+  },
+  {
+    "name": "Utah",
+    "geo_id": "104102239"
+  },
+  {
+    "name": "Vermont",
+    "geo_id": "104453637"
+  },
+  {
+    "name": "Virginia",
+    "geo_id": "101630962"
+  },
+  {
+    "name": "Washington",
+    "geo_id": "103977389"
+  },
+  {
+    "name": "West Virginia",
+    "geo_id": "106420769"
+  },
+  {
+    "name": "Wisconsin",
+    "geo_id": "104454774"
+  },
+  {
+    "name": "Wyoming",
+    "geo_id": "100658004"
+  }
+]

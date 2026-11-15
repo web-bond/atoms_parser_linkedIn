@@ -1,0 +1,107 @@
+{% extends "admin/index.html" %}
+
+{% block coltype %}colM{% endblock %}
+{% block content_title %}{% endblock %}
+{% block sidebar %}{% endblock %}
+
+{% block content %}
+<section class="ops">
+  <header class="ops-head">
+    <div>
+      <p class="eyebrow">Operations log · {{ now|date:"D, d M Y · H:i" }} UTC</p>
+      <h1 class="ops-title">Collection status</h1>
+    </div>
+    <div class="ops-export">
+      <span class="eyebrow">Export all jobs</span>
+      <a class="btn btn--ink" href="{% url 'admin:jobs_export' 'xlsx' %}">XLSX</a>
+      <a class="btn btn--line" href="{% url 'admin:jobs_export' 'csv' %}">CSV</a>
+    </div>
+  </header>
+
+  <div class="kpis">
+    {% for k in kpi %}
+    <div class="kpi">
+      <span class="eyebrow">{{ k.label }}</span>
+      <strong class="kpi-value">{{ k.value }}</strong>
+      <span class="kpi-note">{{ k.note }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="ops-grid">
+    <div class="panel">
+      <h2 class="panel-title">Jobs by status</h2>
+      <div class="stack">{% for s in job_statuses %}{% if s.count %}<span class="seg seg--{{ s.status }}" style="flex-grow:{{ s.count }}" title="{{ s.label }}: {{ s.count }}"></span>{% endif %}{% endfor %}</div>
+      <ul class="legend">{% for s in job_statuses %}
+        <li title="{{ s.label }}"><span class="dot dot--{{ s.status }}"></span>{{ s.status }}<b>{{ s.count }}</b></li>{% endfor %}
+      </ul>
+      <h2 class="panel-title">Companies by status <a class="panel-link" href="{% url 'admin:jobs_company_changelist' %}">all companies →</a></h2>
+      <div class="stack">{% for s in company_statuses %}{% if s.count %}<span class="seg seg--{{ s.status }}" style="flex-grow:{{ s.count }}" title="{{ s.label }}: {{ s.count }}"></span>{% endif %}{% endfor %}</div>
+      <ul class="legend">{% for s in company_statuses %}
+        <li title="{{ s.label }}"><span class="dot dot--{{ s.status }}"></span>{{ s.status }}<b>{{ s.count }}</b></li>{% endfor %}
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">Workers <a class="panel-link" href="{% url 'admin:jobs_workerstate_changelist' %}">details →</a></h2>
+      {% for w in workers %}
+      <div class="worker">
+        <div class="worker-top">
+          <span class="worker-name">{{ w.title }}</span>
+          <span class="pill pill--{{ w.status }}">{{ w.status }}</span>
+        </div>
+        <p class="worker-meta">
+          {% if w.state.paused_until and w.status != "idle" %}paused until <b>{{ w.state.paused_until|date:"H:i" }}</b> UTC · {% endif %}
+          {% if w.alive %}pid {{ w.state.pid }} · heartbeat {{ w.state.heartbeat_at|timesince }} ago{% else %}process not running{% endif %}
+          {% if w.state.reason %}<br>{{ w.state.reason }}{% endif %}
+        </p>
+        {% if w.queue %}
+        <dl class="worker-queue">
+          <div><dt>done</dt><dd>{{ w.queue.done }}</dd></div>
+          <div><dt>pending</dt><dd>{{ w.queue.pending_now }}</dd></div>
+          <div><dt>deferred</dt><dd>{{ w.queue.deferred_waiting }}</dd></div>
+          <div><dt>failed</dt><dd>{{ w.queue.failed_final }}</dd></div>
+          <div><dt>999 last run</dt><dd>{{ w.rate_limited }}</dd></div>
+        </dl>
+        {% endif %}
+        <div class="worker-actions">
+          {% with name=w.command|cut:"run_" %}
+          <form method="post" action="{% url 'admin:jobs_worker' name 'start' %}">{% csrf_token %}
+            <button class="btn btn--ink" {% if w.alive %}disabled{% endif %}>Start --loop</button></form>
+          <form method="post" action="{% url 'admin:jobs_worker' name 'stop' %}">{% csrf_token %}
+            <button class="btn btn--line" {% if not w.alive %}disabled{% endif %}>Stop</button></form>
+          <code class="cmd">manage.py {{ w.command }} --loop</code>
+          {% endwith %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 class="panel-title">Recent search runs <a class="panel-link" href="{% url 'admin:jobs_searchrun_changelist' %}">all runs →</a></h2>
+    <table class="runs">
+      <thead><tr><th>#</th><th>Query</th><th>Status</th><th class="hide-sm">Slices</th><th class="hide-sm">Pages</th><th class="hide-sm">Seen</th><th>New</th><th>Started</th></tr></thead>
+      <tbody>
+      {% for r in runs %}
+        <tr>
+          <td class="mono">{{ r.pk }}</td>
+          <td><a href="{% url 'admin:jobs_searchquery_change' r.query_id %}">{{ r.query }}</a></td>
+          <td><span class="pill pill--{{ r.status }}">{{ r.status }}</span></td>
+          <td class="mono hide-sm">{{ r.slices_done }}/{{ r.slices_total }}</td>
+          <td class="mono hide-sm">{{ r.pages_fetched }}</td>
+          <td class="mono hide-sm">{{ r.jobs_seen }}</td>
+          <td class="mono">{{ r.jobs_created }}</td>
+          <td class="mono">{{ r.started_at|date:"d M H:i" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8" class="empty">No runs yet. Add a search query and run it from the Search queries list.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="apps-title eyebrow">Sections</div>
+{{ block.super }}
+{% endblock %}
